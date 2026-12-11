@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>BE WX control</title></head>
+<body><h1>BlackEngine WX MiniGame control</h1><button onclick="send('start')">Start</button>
+<button onclick="send('pause')">Pause</button><pre id="out"></pre>
+<script type="module">
+import { encodeControl } from './control.mjs';
+function send(c){ document.getElementById('out').textContent += encodeControl(c,0) + '\n'; }
+window.send = send;
+</script></body></html>

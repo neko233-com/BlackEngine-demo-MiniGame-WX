@@ -1,0 +1,50 @@
+// Minimal deterministic mini-game core for WeChat mini-game packaging.
+// No fs, no clock, no random, no global mutable state.
+@version("1")
+
+pub class GameState {
+    tick: int64;
+    x: int64;
+    y: int64;
+    score: int64;
+    alive: bool;
+}
+
+pub class StepInput {
+    dx: int64;
+    dy: int64;
+    collect: bool;
+}
+
+pub fn GameNew() -> GameState {
+    return new GameState { tick: 0, x: 32, y: 32, score: 0, alive: true };
+}
+
+pub fn Step(s: GameState, input: StepInput, dt_ticks: int64) -> string {
+    if (!s.alive || dt_ticks <= 0) { return "invalid step"; }
+    s.tick += dt_ticks;
+    s.x += input.dx * dt_ticks;
+    s.y += input.dy * dt_ticks;
+    if (s.x < 0) { s.x = 0; }
+    if (s.y < 0) { s.y = 0; }
+    if (s.x > 640) { s.x = 640; }
+    if (s.y > 360) { s.y = 360; }
+    if (input.collect) { s.score += 10; }
+    if (s.score >= 100) { s.alive = false; }
+    return "";
+}
+
+pub fn FrameHash(s: GameState) -> int64 {
+    return (s.tick * 131 + s.x * 17 + s.y * 7 + s.score * 3) % 1000000007;
+}
+
+fn main() {
+    let s = GameNew();
+    var i: int64 = 0;
+    while (i < 10) {
+        let inp = new StepInput { dx: 1, dy: 0, collect: i % 2 == 0 };
+        Step(s, inp, 1);
+        i += 1;
+    }
+    Io.Println("wx-minigame tick=" + ToString(s.tick) + " x=" + ToString(s.x) + " score=" + ToString(s.score) + " alive=" + ToString(s.alive) + " hash=" + ToString(FrameHash(s)));
+}
