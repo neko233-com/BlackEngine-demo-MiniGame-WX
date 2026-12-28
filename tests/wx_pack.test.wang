@@ -1,7 +1,7 @@
 import "../src/tools/wx_pack.wang" as pack;
-@version("1")
+@Version("1")
 
-@test
+@Test
 fn config_is_deterministic() {
     let c = pack.ConfigNew("BE WX Demo", 375, 667, "build/wasm", "build/wx");
     AssertEq(pack.Validate(c), "");

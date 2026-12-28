@@ -1,6 +1,7 @@
+import "Logger.wang" as Logger;
 // Minimal deterministic mini-game core for WeChat mini-game packaging.
 // No fs, no clock, no random, no global mutable state.
-@version("1")
+@Version("1")
 
 pub class GameState {
     tick: int64;
@@ -8,6 +9,20 @@ pub class GameState {
     y: int64;
     score: int64;
     alive: bool;
+
+    pub fn Advance(input: StepInput, dt: int64) -> string {
+        if (!self.alive || dt <= 0) { return "invalid step"; }
+        self.tick += dt;
+        self.x += input.dx * dt;
+        self.y += input.dy * dt;
+        if (self.x < 0) { self.x = 0; }
+        if (self.y < 0) { self.y = 0; }
+        if (self.x > 640) { self.x = 640; }
+        if (self.y > 360) { self.y = 360; }
+        if (input.collect) { self.score += 10; }
+        if (self.score >= 100) { self.alive = false; }
+        return "";
+    }
 }
 
 pub class StepInput {
@@ -21,17 +36,7 @@ pub fn GameNew() -> GameState {
 }
 
 pub fn Step(s: GameState, input: StepInput, dt_ticks: int64) -> string {
-    if (!s.alive || dt_ticks <= 0) { return "invalid step"; }
-    s.tick += dt_ticks;
-    s.x += input.dx * dt_ticks;
-    s.y += input.dy * dt_ticks;
-    if (s.x < 0) { s.x = 0; }
-    if (s.y < 0) { s.y = 0; }
-    if (s.x > 640) { s.x = 640; }
-    if (s.y > 360) { s.y = 360; }
-    if (input.collect) { s.score += 10; }
-    if (s.score >= 100) { s.alive = false; }
-    return "";
+    return s.Advance(input, dt_ticks);
 }
 
 pub fn FrameHash(s: GameState) -> int64 {
@@ -46,5 +51,5 @@ fn main() {
         Step(s, inp, 1);
         i += 1;
     }
-    Io.Println("wx-minigame tick=" + ToString(s.tick) + " x=" + ToString(s.x) + " score=" + ToString(s.score) + " alive=" + ToString(s.alive) + " hash=" + ToString(FrameHash(s)));
+    Logger.Info("wx-minigame tick=" + ToString(s.tick) + " x=" + ToString(s.x) + " score=" + ToString(s.score) + " alive=" + ToString(s.alive) + " hash=" + ToString(FrameHash(s)));
 }

@@ -1,7 +1,7 @@
 import "../src/main.wang" as game;
-@version("1")
+@Version("1")
 
-@test
+@Test
 fn step_and_hash() {
     let s = game.GameNew();
     var i: int64 = 0;
