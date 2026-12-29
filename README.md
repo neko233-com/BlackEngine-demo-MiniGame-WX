@@ -9,7 +9,7 @@
 ## 验证
 
 ```powershell
-$w = "$env:USERPROFILE\Desktop\Code\neko233-Projects\wang\target\debug\wang.exe"
+$w = (Get-Command wang -CommandType Application | Select-Object -First 1).Source
 & $w check src/main.wang
 & $w test tests/mini_game.test.wang -j 1
 & $w test tests/mini_game.test.wang -j 1 --native
