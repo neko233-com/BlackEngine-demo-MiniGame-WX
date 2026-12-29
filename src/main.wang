@@ -44,10 +44,10 @@ pub fn FrameHash(s: GameState) -> int64 {
 }
 
 fn main() {
-    let s = GameNew();
+    const s = GameNew();
     var i: int64 = 0;
     while (i < 10) {
-        let inp = new StepInput { dx: 1, dy: 0, collect: i % 2 == 0 };
+        const inp = new StepInput { dx: 1, dy: 0, collect: i % 2 == 0 };
         Step(s, inp, 1);
         i += 1;
     }

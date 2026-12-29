@@ -1,9 +1,9 @@
 // Deterministic WeChat mini-game project config text generator.
 // Wang string literals cannot contain escaped double quotes, so the canonical
 // output is a key=value text subset; tools/wx_pack.ps1 converts it to JSON.
-@version("1")
+@Version("1")
 
-pub let APP_ID: string = "wx5af590192c62a31a";
+pub const APP_ID: string = "wx5af590192c62a31a";
 
 pub class WxConfig {
     app_id: string;
