@@ -1,4 +1,4 @@
-import "../src/main.wang" as Game;
+import "../src/Game.wang" as Game;
 @Version("1")
 
 @Test

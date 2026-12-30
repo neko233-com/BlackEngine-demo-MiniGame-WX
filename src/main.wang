@@ -1,55 +1,13 @@
+import "Game.wang" as Game;
 import "Logger.wang" as Logger;
-// Minimal deterministic mini-game core for WeChat mini-game packaging.
-// No fs, no clock, no random, no global mutable state.
-@Version("1")
-
-pub class GameState {
-    tick: int64;
-    x: int64;
-    y: int64;
-    score: int64;
-    alive: bool;
-
-    pub fn Advance(input: StepInput, dt: int64) -> string {
-        if (!self.alive || dt <= 0) { return "invalid step"; }
-        self.tick += dt;
-        self.x += input.dx * dt;
-        self.y += input.dy * dt;
-        if (self.x < 0) { self.x = 0; }
-        if (self.y < 0) { self.y = 0; }
-        if (self.x > 640) { self.x = 640; }
-        if (self.y > 360) { self.y = 360; }
-        if (input.collect) { self.score += 10; }
-        if (self.score >= 100) { self.alive = false; }
-        return "";
-    }
-}
-
-pub class StepInput {
-    dx: int64;
-    dy: int64;
-    collect: bool;
-}
-
-pub fn GameNew() -> GameState {
-    return new GameState { tick: 0, x: 32, y: 32, score: 0, alive: true };
-}
-
-pub fn Step(s: GameState, input: StepInput, dt_ticks: int64) -> string {
-    return s.Advance(input, dt_ticks);
-}
-
-pub fn FrameHash(s: GameState) -> int64 {
-    return (s.tick * 131 + s.x * 17 + s.y * 7 + s.score * 3) % 1000000007;
-}
 
 fn main() {
-    const s = GameNew();
+    const s = Game.GameNew();
     var i: int64 = 0;
     while (i < 10) {
-        const inp = new StepInput { dx: 1, dy: 0, collect: i % 2 == 0 };
-        Step(s, inp, 1);
+        const inp = new Game.StepInput { dx: 1, dy: 0, collect: i % 2 == 0 };
+        Game.Step(s, inp, 1);
         i += 1;
     }
-    Logger.Info("wx-minigame tick=" + ToString(s.tick) + " x=" + ToString(s.x) + " score=" + ToString(s.score) + " alive=" + ToString(s.alive) + " hash=" + ToString(FrameHash(s)));
+    Logger.Info("wx-minigame tick=" + ToString(s.tick) + " x=" + ToString(s.x) + " score=" + ToString(s.score) + " alive=" + ToString(s.alive) + " hash=" + ToString(Game.FrameHash(s)));
 }
