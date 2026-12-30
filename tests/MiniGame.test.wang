@@ -1,0 +1,22 @@
+import "../src/main.wang" as Game;
+@Version("1")
+
+@Test
+fn step_and_hash() {
+    const s = Game.GameNew();
+    var i: int64 = 0;
+    while (i < 10) {
+        AssertEq(Game.Step(s, new Game.StepInput { dx: 1, dy: 0, collect: i % 2 == 0 }, 1), "");
+        i += 1;
+    }
+    const h = Game.FrameHash(s);
+    const s2 = Game.GameNew();
+    i = 0;
+    while (i < 10) {
+        Game.Step(s2, new Game.StepInput { dx: 1, dy: 0, collect: i % 2 == 0 }, 1);
+        i += 1;
+    }
+    AssertEq(Game.FrameHash(s2), h);
+    Assert(s.score > 0);
+    Io.Println("wx game tick=" + ToString(s.tick) + " x=" + ToString(s.x) + " score=" + ToString(s.score) + " hash=" + ToString(h));
+}

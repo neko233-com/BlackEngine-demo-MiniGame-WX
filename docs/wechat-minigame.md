@@ -1,7 +1,7 @@
 # WeChat mini-game platform
 
 - appId: `wx5af590192c62a31a`
-- 打包配置由 `src/tools/wx_pack.wang` 确定性生成。
+- 打包配置由 `src/tools/WxPack.wang` 确定性生成。
 - `web/control.html` + `web/control.mjs` 是本地 agent-desktop 风格控制面。
 
 ## 状态

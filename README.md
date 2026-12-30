@@ -3,7 +3,7 @@
 微信小游戏打包演示。appId: `wx5af590192c62a31a`。
 
 - 引擎逻辑：纯 Wang，固定 tick，确定性，无 fs/墙钟/随机全局。
-- 打包配置：`src/tools/wx_pack.wang` 生成 `project.config.json` / `game.json` / `game.js` 与 bundle 清单。
+- 打包配置：`src/tools/WxPack.wang` 生成 `project.config.json` / `game.json` / `game.js` 与 bundle 清单。
 - 控制面：`web/control.html` + `web/control.mjs`（agent desktop 风格的本地验证页面）。
 
 ## 验证
@@ -11,8 +11,8 @@
 ```powershell
 $w = (Get-Command wang -CommandType Application | Select-Object -First 1).Source
 & $w check src/main.wang
-& $w test tests/mini_game.test.wang -j 1
-& $w test tests/mini_game.test.wang -j 1 --native
+& $w test tests/MiniGame.test.wang -j 1
+& $w test tests/MiniGame.test.wang -j 1 --native
 & $w run src/main.wang
 ```
 

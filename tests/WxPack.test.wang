@@ -1,0 +1,15 @@
+import "../src/tools/WxPack.wang" as Pack;
+@Version("1")
+
+@Test
+fn config_is_deterministic() {
+    const c = Pack.ConfigNew("BE WX Demo", 375, 667, "build/wasm", "build/wx");
+    AssertEq(Pack.Validate(c), "");
+    const a = Pack.ProjectConfig(c) + Pack.GameConfig(c) + Pack.GameJs(c);
+    const b = Pack.ProjectConfig(c) + Pack.GameConfig(c) + Pack.GameJs(c);
+    AssertEq(a, b);
+    Assert(a.Contains("wx5af590192c62a31a"));
+    const bad = Pack.ConfigNew("", 0, 0, "", "");
+    Assert(Pack.Validate(bad) != "");
+    Io.Println("wx config bytes=" + ToString(a.Len()) + " appid=wx5af590192c62a31a");
+}
